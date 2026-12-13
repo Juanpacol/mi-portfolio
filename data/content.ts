@@ -1,0 +1,267 @@
+export const siteMeta = {
+  name: "Juan Pablo Botero",
+  title: "Juan Pablo Botero — AI Engineer",
+  description:
+    "Portfolio de Juan Pablo Botero: ingeniería de IA, agentes inteligentes y sistemas de machine learning.",
+};
+
+export const hero = {
+  greeting: "Hola, soy Juan Pablo",
+  wave: "👋",
+  tagline: "Llevo la IA del demo a producción, sin humo.",
+  availability: "Abierto a colaboraciones y proyectos puntuales",
+  education: "Ingeniería Informática · 8.º semestre · Politécnico Jaime Isaza Cadavid",
+  location: "Medellín, Colombia",
+  initials: "JP",
+};
+
+export const email = "juanpabloboteroespinosa@gmail.com";
+
+export const socials = [
+  { label: "GitHub", href: "https://github.com/Juanpacol" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/juan-pablo-botero-442580257/",
+  },
+  { label: "Instagram", href: "https://www.instagram.com/itsjuanwoo/" },
+];
+
+export const about = {
+  headline: "Construyo sistemas de IA",
+  headlineMuted: "que razonan, verifican y se pueden auditar.",
+  experience: {
+    label: "Experiencia laboral",
+    roles: [
+      { title: "AI Research Engineer", company: "Politécnico JIC" },
+      { title: "AI Native Developer", company: "Aztia" },
+      { title: "Data Sport Operator", company: "Genius Sports" },
+    ],
+  },
+  inspires: {
+    label: "¿Qué me inspira?",
+    strong: "Mi ambición es simple:",
+    muted: " que cada entrega supere lo que esperabas.",
+  },
+  code: `def entregar(proyecto):
+    resultado = construir(proyecto)
+    while resultado < expectativa:
+        resultado = mejorar(resultado)
+    return resultado + extra`,
+  focus: { strong: "Código limpio", muted: " y arquitectura de agentes" },
+  alsoLike: ["Entrenar en el gym 🏋️", "Leer para mejorar 📚", "Salir a trotar 🏃", "Fuerza y resistencia 💪"],
+};
+
+export type Project = {
+  name: string;
+  description: string;
+  href: string;
+  demo?: string;
+  image?: string;
+  gradient: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "SEPHIROTH",
+    description:
+      "Plataforma de apoyo a decisiones clínicas con agentes de IA: extracción de entidades, análisis de imágenes, interacciones de fármacos y evidencia citada. Gemini + MCP.",
+    href: "https://github.com/Juanpacol/SEPHIROTH",
+    demo: "https://sephiroth-beta.vercel.app",
+    image: "/proyectos/sephiroth.jpg",
+    gradient: "from-violet-500 to-indigo-600",
+  },
+  {
+    name: "Ether",
+    description:
+      "Segunda opinión con IA para tumores cerebrales en MRI: radiomics + EfficientNet. Top 100 del hackathon de Meta. Prototipo, no es un dispositivo médico.",
+    href: "https://github.com/Juanpacol/Ether",
+    demo: "https://ether-self-five.vercel.app",
+    image: "/proyectos/ether.jpg",
+    gradient: "from-sky-500 to-blue-600",
+  },
+  {
+    name: "TEA-8",
+    description:
+      "Decisiones de rotación de cultivos respaldadas con datos reales de NASA y USDA, con la evidencia detrás de cada afirmación. Top 9 en NASA Space Apps 2026 Medellín.",
+    href: "https://github.com/Juanpacol/TEA-8",
+    demo: "https://tea-8.vercel.app",
+    image: "/proyectos/tea8.jpg",
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    name: "LikeJennie",
+    description:
+      "E-commerce de streetwear full-stack para practicar diseño web y de producto: catálogo, carrito y cuentas. React + Node + Prisma + Supabase.",
+    href: "https://github.com/Juanpacol/LikeJennie-",
+    demo: "https://like-jennie-seven.vercel.app",
+    image: "/proyectos/likejennie.jpg",
+    gradient: "from-red-500 to-rose-600",
+  },
+];
+
+export const techStack: { label: string; items: { name: string; desc: string; color: string }[] }[] = [
+  {
+    label: "IA / ML",
+    items: [
+      { name: "Python", desc: "Lenguaje principal para IA y backend", color: "#3776ab" },
+      { name: "PyTorch", desc: "Modelos y redes neuronales", color: "#ee4c2c" },
+      { name: "Claude", desc: "Agentes y herramientas con LLMs", color: "#d97757" },
+    ],
+  },
+  {
+    label: "Frontend",
+    items: [
+      { name: "TypeScript", desc: "JavaScript tipado para código más seguro", color: "#3178c6" },
+      { name: "React", desc: "Interfaces rápidas e interactivas", color: "#149eca" },
+      { name: "Next.js", desc: "Framework de React con routing y SSR", color: "#111111" },
+      { name: "Tailwind CSS", desc: "Estilos utilitarios", color: "#0ea5b7" },
+    ],
+  },
+  {
+    label: "Backend y herramientas",
+    items: [
+      { name: "Node.js", desc: "Runtime de JavaScript para servidores", color: "#5fa04e" },
+      { name: "AWS", desc: "Infraestructura en la nube", color: "#ff9900" },
+      { name: "Docker", desc: "Contenedores para entornos aislados", color: "#2496ed" },
+      { name: "Git & GitHub", desc: "Control de versiones y colaboración", color: "#24292f" },
+    ],
+  },
+];
+
+export const certifications = [
+  {
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    date: "17 abr 2026 · vigente hasta 17 abr 2029",
+    mark: "aws",
+    color: "#ff9900",
+    image: "/certificaciones/aws-cloud-practitioner.png",
+    href: "https://www.credly.com/badges/7fea73e0-49ba-4cf0-b262-df70297b389b",
+  },
+  {
+    name: "Claude Partner Badge: Claude Code",
+    issuer: "Anthropic",
+    date: "Dic 2026 · vigente hasta Jun 2027",
+    mark: "claude",
+    color: "#d97757",
+    image: "/certificaciones/claude-partner-badge.png",
+    href: "https://www.credly.com/badges/e9cb8a72-0d34-4c19-a856-f8da6b5503ba",
+  },
+];
+export const certificationsHref =
+  "https://www.linkedin.com/in/juan-pablo-botero-442580257/details/certifications/";
+
+export const events = [
+  {
+    badge: "🥇 Primer lugar",
+    name: "OmegaHack 2026 · Medellín",
+    detail:
+      "Sistema multiagente para automatizar la recepción de PQRSD de la Alcaldía de Medellín: menos tiempo y costo de trámite. Rust + AWS. Equipo Grupo NOVA, EAFIT.",
+    photo: "/logros/tile-omegahack.webp",
+    alt: "Juan Pablo con el trofeo de primer lugar en OmegaHack 2026",
+  },
+  {
+    badge: "🛰 Top 9 · Líder de equipo",
+    name: "NASA Space Apps 2026 · Medellín",
+    detail:
+      "TEA-8: decisiones de rotación de cultivos respaldadas con datos reales de NASA y USDA.",
+    photo: "/logros/tile-nasa.webp",
+    alt: "Juan Pablo en NASA Space Apps Challenge Medellín",
+    href: "https://github.com/Juanpacol/TEA-8",
+  },
+  {
+    badge: "🇨🇴 Diploma de reconocimiento",
+    name: "Colombia 5.0 · Antioquia 2026",
+    detail:
+      "Modelo de ML que cruza actividad sísmica e índices de agua para anticipar deslizamientos en las comunas más vulnerables de Medellín. Incluye chatbot RAG y dashboard.",
+    photo: "/logros/tile-colombia50.webp",
+    alt: "Juan Pablo recibiendo el diploma de reconocimiento en Colombia 5.0",
+  },
+];
+
+export const services = {
+  eyebrow: "Servicios",
+  title: "Cómo puedo ayudarte",
+  items: [
+    {
+      icon: "app",
+      name: "Tu producto digital completo",
+      desc: "Web o app con base de datos y panel, en la nube.",
+      detail: "Diseño y construyo el producto de punta a punta, desplegado y listo para usar.",
+      includes: [
+        "Diseño de la interfaz y la experiencia de usuario",
+        "Backend y base de datos",
+        "Panel para administrar el contenido",
+        "Despliegue en la nube y documentación",
+      ],
+      idealFor: "Negocios y emprendedores que necesitan su primera web o app sin armar un equipo.",
+      examples: [
+        { label: "LikeJennie", href: "https://like-jennie-seven.vercel.app" },
+        { label: "SEPHIROTH", href: "https://sephiroth-beta.vercel.app" },
+        { label: "TEA-8", href: "https://tea-8.vercel.app" },
+      ],
+    },
+    {
+      icon: "ai",
+      name: "IA para tu negocio",
+      desc: "Asistentes y automatizaciones con IA.",
+      detail: "Pongo la IA a trabajar en tus procesos, con resultados que se pueden verificar.",
+      includes: [
+        "Agentes que razonan y usan herramientas",
+        "Asistentes que responden con tus datos y citan la fuente",
+        "Flujos que clasifican, priorizan y enrutan trabajo manual",
+        "Un sistema que avisa cuando no está seguro, en vez de inventar",
+      ],
+      idealFor: "Equipos con tareas repetitivas o mucha información dispersa que quieren ahorrar tiempo.",
+      examples: [
+        { label: "SEPHIROTH", href: "https://sephiroth-beta.vercel.app" },
+        { label: "TEA-8", href: "https://tea-8.vercel.app" },
+        { label: "Ether", href: "https://ether-self-five.vercel.app" },
+      ],
+    },
+    {
+      icon: "cloud",
+      name: "Nube e infraestructura",
+      desc: "Monto y ordeno tu sistema en AWS o GCP.",
+      detail: "Llevo tu sistema a producción de forma estable y ordenada.",
+      includes: [
+        "Despliegue con contenedores",
+        "Configuración en AWS o GCP",
+        "Buenas prácticas de despliegue",
+        "Documentación para que tu equipo lo mantenga",
+      ],
+      idealFor: "Proyectos que ya funcionan en local y necesitan salir a producción sin dolores de cabeza.",
+      examples: [
+        {
+          label: "AWS Certified Cloud Practitioner",
+          href: "https://www.credly.com/badges/7fea73e0-49ba-4cf0-b262-df70297b389b",
+        },
+        { label: "TEA-8 en Cloud Run", href: "https://tea-8.vercel.app" },
+      ],
+    },
+    {
+      icon: "rocket",
+      name: "Prototipos listos para mostrar",
+      desc: "De la idea a una demo funcional, para validar antes de invertir de más.",
+      detail: "Una versión funcional y bien diseñada para probar tu idea antes de construirla completa.",
+      includes: [
+        "Una demo funcional y navegable",
+        "Diseño cuidado para presentarla",
+        "Datos de ejemplo realistas",
+        "Hoja de ruta para llevarla a producto",
+      ],
+      idealFor: "Ideas que quieres validar con clientes o inversionistas antes de construirlas completas.",
+      examples: [
+        { label: "Ether", href: "https://ether-self-five.vercel.app" },
+        { label: "TEA-8", href: "https://tea-8.vercel.app" },
+        { label: "SEPHIROTH", href: "https://sephiroth-beta.vercel.app" },
+        { label: "LikeJennie", href: "https://like-jennie-seven.vercel.app" },
+      ],
+    },
+  ],
+  process: [
+    { step: "1", name: "Hablamos", desc: "Entiendo tu problema y qué resultado necesitas." },
+    { step: "2", name: "Prototipo", desc: "Te muestro una demo rápida para validar la idea." },
+    { step: "3", name: "Entrega", desc: "Un sistema verificado, listo para usar." },
+  ],
+};

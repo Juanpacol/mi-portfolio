@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 24 156 156" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- hombros / camiseta henley -->
+  <path d="M26 200 C30 160 60 150 100 150 C140 150 170 160 174 200 Z" fill="#111"/>
+  <path d="M100 156 L100 186" stroke="#fff" stroke-width="1.6"/>
+  <circle cx="100" cy="166" r="1.8" fill="#fff"/><circle cx="100" cy="176" r="1.8" fill="#fff"/>
+  <!-- cuello -->
+  <path d="M86 126 L86 152 Q100 164 114 152 L114 126 Z" fill="#fff" stroke="#111" stroke-width="3"/>
+  <!-- cadena -->
+  <path d="M84 153 Q100 170 116 153" stroke="#fff" stroke-width="1.2"/>
+  <!-- orejas -->
+  <circle cx="60" cy="100" r="7" fill="#fff" stroke="#111" stroke-width="3"/>
+  <circle cx="140" cy="100" r="7" fill="#fff" stroke="#111" stroke-width="3"/>
+  <circle cx="58" cy="109" r="3" stroke="#111" stroke-width="2"/>
+  <!-- cara -->
+  <path d="M62 86 C62 122 78 144 100 148 C122 144 138 122 138 86 C138 56 120 46 100 46 C80 46 62 56 62 86 Z" fill="#fff" stroke="#111" stroke-width="3"/>
+  <!-- pelo -->
+  <path d="M58 94 C48 62 60 34 98 30 C140 28 154 58 142 94 C140 80 136 70 128 64 C112 72 88 70 74 62 C66 70 62 82 58 94 Z" fill="#111"/>
+  <path d="M70 44 C74 30 92 24 108 28 C128 30 142 42 144 60 C132 44 112 40 96 42 C84 44 74 52 70 44 Z" fill="#111"/>
+  <path d="M84 56 Q100 50 118 56 M92 62 Q106 56 124 62" stroke="#fff" stroke-width="1.6" opacity=".55"/>
+  <!-- cejas -->
+  <path d="M74 86 L92 88 M108 88 L126 86" stroke="#111" stroke-width="4"/>
+  <!-- lentes estilo Apple -->
+  <circle cx="84" cy="100" r="14" fill="#fff" fill-opacity=".35" stroke="#111" stroke-width="2.6"/>
+  <circle cx="116" cy="100" r="14" fill="#fff" fill-opacity=".35" stroke="#111" stroke-width="2.6"/>
+  <path d="M97.5 98 Q100 95 102.5 98 M70 97 L62 95 M130 97 L138 95" stroke="#111" stroke-width="2.6"/>
+  <!-- ojos (mirando abajo) -->
+  <path d="M77 101 Q84 105 91 101 M109 101 Q116 105 123 101" stroke="#111" stroke-width="2.6"/>
+  <!-- nariz y boca -->
+  <path d="M100 104 L97 120 Q100 122 104 120" stroke="#111" stroke-width="2.2"/>
+  <path d="M92 132 Q100 135 108 132" stroke="#111" stroke-width="2.6"/>
+  <!-- barba corta -->
+  <g fill="#111"><circle cx="76" cy="124" r="1"/><circle cx="80" cy="132" r="1"/><circle cx="85" cy="139" r="1"/><circle cx="92" cy="143" r="1"/><circle cx="108" cy="143" r="1"/><circle cx="115" cy="139" r="1"/><circle cx="120" cy="132" r="1"/><circle cx="124" cy="124" r="1"/><circle cx="90" cy="126" r="1"/><circle cx="110" cy="126" r="1"/><circle cx="100" cy="140" r="1"/><circle cx="95" cy="138" r="1"/><circle cx="105" cy="138" r="1"/></g>
+</svg>
