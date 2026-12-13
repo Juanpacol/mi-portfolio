@@ -1,12 +1,16 @@
-import { email, hero, siteMeta, socials } from "@/data/content";
+"use client";
+
+import { email, siteMeta, socials } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Footer() {
+  const { hero, ui } = useContent();
   return (
     <footer className="px-6 pb-40 pt-20">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn className="rounded-[32px] bg-neutral-100 p-10 text-center">
-          <h2 className="text-4xl font-semibold tracking-tight">Hablemos</h2>
+          <h2 className="text-4xl font-semibold tracking-tight">{ui.footer.title}</h2>
           <a
             href={`mailto:${email}`}
             className="mt-4 inline-block text-neutral-500 transition-colors hover:text-neutral-950"
@@ -16,9 +20,9 @@ export function Footer() {
         </FadeIn>
         <div className="mt-16 flex flex-col items-center gap-6 text-center">
           <p className="text-2xl font-semibold tracking-tight">
-            {hero.greeting.replace("Hola, soy", "Hola, soy")}.
+            {hero.greeting}.
             <br />
-            <span className="text-neutral-500">Me gusta construir sistemas de IA útiles.</span>
+            <span className="text-neutral-500">{ui.footer.line}</span>
           </p>
           <div className="flex gap-6 text-sm text-neutral-500">
             {socials.map((s) => (

@@ -153,12 +153,14 @@ export const certificationsHref =
 
 export const events = [
   {
-    badge: "🥇 Primer lugar",
-    name: "OmegaHack 2026 · Medellín",
+    badge: "🏆 Top 100",
+    name: "Meta Hackathon 2026",
     detail:
-      "Sistema multiagente para automatizar la recepción de PQRSD de la Alcaldía de Medellín: menos tiempo y costo de trámite. Rust + AWS. Equipo Grupo NOVA, EAFIT.",
-    photo: "/logros/tile-omegahack.webp",
-    alt: "Juan Pablo con el trofeo de primer lugar en OmegaHack 2026",
+      "Ether: segunda opinión con IA para tumores cerebrales en resonancias magnéticas (radiomics + EfficientNet), con controles de seguridad y revisión obligatoria de un radiólogo. Prototipo, no es un dispositivo médico.",
+    photo: "/logros/meta-ether.jpg",
+    alt: "Pantalla de Ether: visor de resonancia y panel con la predicción, la confianza y los controles de seguridad",
+    href: "https://ether-self-five.vercel.app",
+    wide: true,
   },
   {
     badge: "🛰 Top 9 · Líder de equipo",
@@ -265,3 +267,41 @@ export const services = {
     { step: "3", name: "Entrega", desc: "Un sistema verificado, listo para usar." },
   ],
 };
+
+export const caseStudy = {
+  eyebrow: "Caso destacado",
+  labels: { problem: "El problema", solution: "La solución", result: "El resultado", role: "Mi rol", why: "Por qué te importa" },
+  title: "Automatizar la atención de solicitudes ciudadanas con IA",
+  chips: ["OmegaHack 2026", "Alcaldía de Medellín", "24 horas", "Equipo de 6", "🥇 1.er lugar"],
+  photo: "/logros/tile-omegahack.webp",
+  photoAlt: "Juan Pablo con el trofeo de primer lugar en OmegaHack 2026",
+  problem:
+    "Las alcaldías reciben peticiones, quejas, reclamos y sugerencias (PQRSD). Clasificarlas y enviarlas a la dependencia correcta a mano es lento y costoso.",
+  steps: [
+    { name: "Clasifica", desc: "Un agente de IA entiende cada solicitud y la clasifica." },
+    { name: "Prioriza", desc: "Aplica los plazos legales de respuesta." },
+    { name: "Enruta", desc: "La envía a la dependencia correcta con un resumen estructurado." },
+  ],
+  result:
+    "1.er lugar en el evento y reconocimiento del Politécnico JIC. Es un prototipo funcional construido en 24 horas, no un sistema en producción.",
+  role: "IA y backend: diseñé la arquitectura, construí el backend en Rust y los agentes de IA.",
+  why: "Funciona con modelos que corren en tu propia infraestructura: sin pagar APIs de IA externas y con los datos bajo tu control.",
+  stack: ["Rust", "Next.js", "PostgreSQL", "Redis", "Docker", "Ollama", "LangGraph"],
+  cta: "¿Tienes un proceso parecido? Hablemos",
+};
+
+export const ui = {
+  hero: { cta: "Hablemos", projects: "Ver proyectos", avatarAlt: "Avatar de Juan Pablo" },
+  about: { alsoLike: "También me gusta…", photoAlt: "Juan Pablo Botero" },
+  services: { includes: "Incluye", idealFor: "Ideal para: ", examples: "Ejemplos", cta: "Cuéntame tu proyecto" },
+  achievements: { eyebrow: "Logros", title: "Certificaciones y eventos" },
+  projects: { eyebrow: "Experiencia", title: "Proyectos", all: "Ver todos", demo: "Ver demo", code: "Código", shotOf: "Captura de", goTo: "Ir a" },
+  tech: { eyebrow: "Tech stack", title: "Lo que uso" },
+  footer: { title: "Hablemos", line: "Me gusta construir sistemas de IA útiles." },
+  dock: { top: "Inicio", proyectos: "Proyectos", about: "Sobre mí", contact: "Contacto" },
+};
+
+export const es = {
+  siteMeta, hero, about, projects, techStack, certifications, events, services, caseStudy, ui,
+};
+export type Content = typeof es;

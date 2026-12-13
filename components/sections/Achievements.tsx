@@ -1,13 +1,17 @@
-import { certifications, certificationsHref, events } from "@/data/content";
+"use client";
+
+import { certificationsHref } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Achievements() {
+  const { certifications, events, ui } = useContent();
   return (
     <section id="logros" className="px-6 py-20">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn>
-          <SectionHeading eyebrow="Logros" title="Certificaciones y eventos" />
+          <SectionHeading eyebrow={ui.achievements.eyebrow} title={ui.achievements.title} />
         </FadeIn>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -43,11 +47,17 @@ export function Achievements() {
           {events.map((e, i) => {
             const body = (
               <>
-                <div className="aspect-square overflow-hidden rounded-3xl bg-white">
+                <div
+                  className={`overflow-hidden rounded-3xl bg-white ${
+                    "wide" in e && e.wide ? "aspect-[3/2]" : "aspect-square"
+                  }`}
+                >
                   <img
                     src={e.photo}
                     alt={e.alt}
-                    className="size-full scale-[1.08] object-cover"
+                    className={`size-full object-cover ${
+                      "wide" in e && e.wide ? "object-center" : "scale-[1.08]"
+                    }`}
                   />
                 </div>
                 <div className="mt-5 flex flex-col gap-2">

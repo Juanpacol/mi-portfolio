@@ -1,0 +1,211 @@
+import { es, type Content } from "./content";
+
+// Merge translated text over the Spanish base by index, so URLs and images live in one place.
+const by = <T extends object>(base: T[], over: Record<string, unknown>[]): T[] =>
+  base.map((b, i) => ({ ...b, ...over[i] }) as T);
+
+export const en: Content = {
+  siteMeta: {
+    ...es.siteMeta,
+    description:
+      "Juan Pablo Botero's portfolio: AI engineering, intelligent agents and machine learning systems.",
+  },
+  hero: {
+    ...es.hero,
+    greeting: "Hi, I'm Juan Pablo",
+    tagline: "I take AI from demo to production, no hype.",
+    availability: "Open to collaborations and one-off projects",
+    education: "Computer Engineering · 8th semester · Politécnico Jaime Isaza Cadavid",
+  },
+  about: {
+    ...es.about,
+    headline: "I build AI systems",
+    headlineMuted: "that reason, verify, and can be audited.",
+    experience: { ...es.about.experience, label: "Work experience" },
+    inspires: {
+      label: "What inspires me?",
+      strong: "My ambition is simple:",
+      muted: " every delivery should exceed what you expected.",
+    },
+    code: `def deliver(project):
+    result = build(project)
+    while result < expectation:
+        result = improve(result)
+    return result + extra`,
+    focus: { strong: "Clean code", muted: " and agent architecture" },
+    alsoLike: [
+      "Training at the gym 🏋️",
+      "Reading to get better 📚",
+      "Going for a run 🏃",
+      "Strength and endurance 💪",
+    ],
+  },
+  projects: by(es.projects, [
+    {
+      description:
+        "Clinical decision-support platform with AI agents: entity extraction, image analysis, drug interactions and cited evidence. Gemini + MCP.",
+    },
+    {
+      description:
+        "AI second opinion for brain tumors on MRI: radiomics + EfficientNet. Top 100 at the Meta hackathon. Prototype, not a medical device.",
+    },
+    {
+      description:
+        "Crop-rotation decisions backed by real NASA and USDA data, with the evidence behind every claim. Top 9 at NASA Space Apps 2026 Medellín.",
+    },
+    {
+      description:
+        "Full-stack streetwear e-commerce built to practice web and product design: catalog, cart and accounts. React + Node + Prisma + Supabase.",
+    },
+  ]),
+  techStack: [
+    {
+      label: "AI / ML",
+      items: by(es.techStack[0].items, [
+        { desc: "Main language for AI and backend" },
+        { desc: "Models and neural networks" },
+        { desc: "Agents and tools with LLMs" },
+      ]),
+    },
+    {
+      label: "Frontend",
+      items: by(es.techStack[1].items, [
+        { desc: "Typed JavaScript for safer code" },
+        { desc: "Fast, interactive interfaces" },
+        { desc: "React framework with routing and SSR" },
+        { desc: "Utility-first styling" },
+      ]),
+    },
+    {
+      label: "Backend and tools",
+      items: by(es.techStack[2].items, [
+        { desc: "JavaScript runtime for servers" },
+        { desc: "Cloud infrastructure" },
+        { desc: "Containers for isolated environments" },
+        { desc: "Version control and collaboration" },
+      ]),
+    },
+  ],
+  certifications: by(es.certifications, [
+    { date: "Apr 17, 2026 · valid until Apr 17, 2029" },
+    { date: "Dec 2026 · valid until Jun 2027" },
+  ]),
+  events: by(es.events, [
+    {
+      badge: "🏆 Top 100",
+      detail:
+        "Ether: an AI second opinion for brain tumors on MRI scans (radiomics + EfficientNet), with safety checks and mandatory radiologist review. Prototype, not a medical device.",
+      alt: "Ether screen: MRI viewer and panel with the prediction, confidence and safety checks",
+    },
+    {
+      badge: "🛰 Top 9 · Team lead",
+      detail: "TEA-8: crop-rotation decisions backed by real NASA and USDA data.",
+      alt: "Juan Pablo at NASA Space Apps Challenge Medellín",
+    },
+    {
+      badge: "🇨🇴 Recognition diploma",
+      detail:
+        "ML model that combines seismic activity and water indices to anticipate landslides in Medellín's most vulnerable districts. Includes a RAG chatbot and dashboard.",
+      alt: "Juan Pablo receiving the recognition diploma at Colombia 5.0",
+    },
+  ]),
+  services: {
+    ...es.services,
+    eyebrow: "Services",
+    title: "How I can help",
+    items: by(es.services.items, [
+      {
+        name: "Your complete digital product",
+        desc: "Web or app with a database and admin panel, in the cloud.",
+        detail: "I design and build the product end to end, deployed and ready to use.",
+        includes: [
+          "Interface and user experience design",
+          "Backend and database",
+          "Admin panel to manage content",
+          "Cloud deployment and documentation",
+        ],
+        idealFor: "Businesses and founders who need their first web app without building a team.",
+      },
+      {
+        name: "AI for your business",
+        desc: "AI assistants and automations.",
+        detail: "I put AI to work in your processes, with results you can verify.",
+        includes: [
+          "Agents that reason and use tools",
+          "Assistants that answer from your data and cite the source",
+          "Flows that classify, prioritize and route manual work",
+          "A system that says when it's unsure instead of making things up",
+        ],
+        idealFor: "Teams with repetitive tasks or scattered information who want to save time.",
+      },
+      {
+        name: "Cloud and infrastructure",
+        desc: "I deploy and organize your system on AWS or GCP.",
+        detail: "I take your system to production in a stable, orderly way.",
+        includes: [
+          "Container-based deployment",
+          "AWS or GCP configuration",
+          "Deployment best practices",
+          "Documentation so your team can maintain it",
+        ],
+        idealFor: "Projects that already work locally and need to go to production without headaches.",
+        examples: es.services.items[2].examples.map((e) =>
+          e.label === "TEA-8 en Cloud Run" ? { ...e, label: "TEA-8 on Cloud Run" } : e,
+        ),
+      },
+      {
+        name: "Prototypes ready to show",
+        desc: "From idea to working demo, to validate before over-investing.",
+        detail: "A working, well-designed version to test your idea before building it in full.",
+        includes: [
+          "A working, clickable demo",
+          "Polished design for presenting it",
+          "Realistic sample data",
+          "A roadmap to turn it into a product",
+        ],
+        idealFor: "Ideas you want to validate with customers or investors before building them fully.",
+      },
+    ]),
+    process: by(es.services.process, [
+      { name: "We talk", desc: "I understand your problem and the result you need." },
+      { name: "Prototype", desc: "I show you a quick demo to validate the idea." },
+      { name: "Delivery", desc: "A verified system, ready to use." },
+    ]),
+  },
+  caseStudy: {
+    ...es.caseStudy,
+    eyebrow: "Featured case",
+    labels: {
+      problem: "The problem",
+      solution: "The solution",
+      result: "The result",
+      role: "My role",
+      why: "Why it matters to you",
+    },
+    title: "Automating citizen request handling with AI",
+    chips: ["OmegaHack 2026", "Medellín City Hall", "24 hours", "Team of 6", "🥇 1st place"],
+    photoAlt: "Juan Pablo with the first-place trophy at OmegaHack 2026",
+    problem:
+      "City halls receive petitions, complaints, claims and suggestions (PQRSD). Sorting them and sending each to the right department by hand is slow and costly.",
+    steps: [
+      { name: "Classify", desc: "An AI agent understands each request and classifies it." },
+      { name: "Prioritize", desc: "It applies the legal response deadlines." },
+      { name: "Route", desc: "It sends it to the right department with a structured summary." },
+    ],
+    result:
+      "1st place at the event and recognition from Politécnico JIC. A working prototype built in 24 hours, not a production system.",
+    role: "AI and backend: I designed the architecture and built the Rust backend and the AI agents.",
+    why: "It runs on models hosted on your own infrastructure: no paying for external AI APIs, and your data stays under your control.",
+    cta: "Have a similar process? Let's talk",
+  },
+  ui: {
+    hero: { cta: "Let's talk", projects: "See projects", avatarAlt: "Juan Pablo's avatar" },
+    about: { alsoLike: "I also like…", photoAlt: "Juan Pablo Botero" },
+    services: { includes: "Includes", idealFor: "Ideal for: ", examples: "Examples", cta: "Tell me about your project" },
+    achievements: { eyebrow: "Achievements", title: "Certifications and events" },
+    projects: { eyebrow: "Work", title: "Projects", all: "See all", demo: "View demo", code: "Code", shotOf: "Screenshot of", goTo: "Go to" },
+    tech: { eyebrow: "Tech stack", title: "What I use" },
+    footer: { title: "Let's talk", line: "I like building useful AI systems." },
+    dock: { top: "Home", proyectos: "Projects", about: "About me", contact: "Contact" },
+  },
+};

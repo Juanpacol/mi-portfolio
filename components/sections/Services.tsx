@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { AppWindow, ChevronDown, Cloud, Rocket, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { email, services } from "@/data/content";
+import { email } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 const icons = { app: AppWindow, ai: Sparkles, cloud: Cloud, rocket: Rocket };
 
 export function Services() {
+  const { services, ui } = useContent();
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -56,7 +58,7 @@ export function Services() {
                           <p className="text-neutral-600">{s.detail}</p>
                           <div>
                             <p className="mb-2 text-xs font-medium uppercase tracking-widest text-neutral-400">
-                              Incluye
+                              {ui.services.includes}
                             </p>
                             <ul className="flex flex-col gap-1.5">
                               {s.includes.map((item) => (
@@ -68,12 +70,12 @@ export function Services() {
                             </ul>
                           </div>
                           <p className="text-sm text-neutral-700">
-                            <span className="font-semibold text-neutral-950">Ideal para: </span>
+                            <span className="font-semibold text-neutral-950">{ui.services.idealFor}</span>
                             {s.idealFor}
                           </p>
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                             <span className="text-xs font-medium uppercase tracking-widest text-neutral-400">
-                              Ejemplos
+                              {ui.services.examples}
                             </span>
                             {s.examples.map((ex) => (
                               <a
@@ -91,7 +93,7 @@ export function Services() {
                             href={`mailto:${email}`}
                             className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-85"
                           >
-                            Cuéntame tu proyecto
+                            {ui.services.cta}
                           </a>
                         </div>
                       </motion.div>

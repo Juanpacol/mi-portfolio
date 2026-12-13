@@ -1,14 +1,17 @@
-import { techStack } from "@/data/content";
+"use client";
+
+import { useContent } from "@/lib/i18n";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export function TechStack() {
+  const { techStack, ui } = useContent();
   return (
     <section className="px-6 py-20">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn>
-          <SectionHeading eyebrow="Tech stack" title="Lo que uso" />
+          <SectionHeading eyebrow={ui.tech.eyebrow} title={ui.tech.title} />
         </FadeIn>
         <div className="flex flex-col gap-10">
           {techStack.map((group) => (

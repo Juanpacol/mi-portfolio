@@ -4,16 +4,18 @@ import { useEffect, useState } from "react";
 import { FileText, Folder, Home, Mail } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { email } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 
 const items = [
-  { id: "top", label: "Inicio", Icon: Home },
-  { id: "proyectos", label: "Proyectos", Icon: Folder },
-  { id: "about", label: "Sobre mí", Icon: FileText },
+  { id: "top", Icon: Home },
+  { id: "proyectos", Icon: Folder },
+  { id: "about", Icon: FileText },
 ];
 
 // Framer original: sin escala al hover; icono cambia de color (0.2s), tooltip arriba,
 // punto indicador bajo la sección activa y el dock se oculta al llegar al footer.
 export function Dock() {
+  const { ui } = useContent();
   const [active, setActive] = useState("top");
   const [hover, setHover] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
@@ -47,7 +49,8 @@ export function Dock() {
       transition={{ duration: 0.4, ease: [0.44, 0, 0.56, 1] }}
       className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-[28px] border border-neutral-200 bg-white/80 p-2 shadow-xl backdrop-blur-xl"
     >
-      {items.map(({ id, label, Icon }) => {
+      {items.map(({ id, Icon }) => {
+        const label = ui.dock[id as keyof typeof ui.dock];
         const isActive = active === id;
         return (
           <div key={id} className="relative">
@@ -88,7 +91,7 @@ export function Dock() {
       <span className="mx-1 h-10 w-px bg-neutral-200" />
       <a
         href={`mailto:${email}`}
-        aria-label="Contacto"
+        aria-label={ui.dock.contact}
         className="flex size-14 items-center justify-center rounded-2xl bg-blue-600 text-white transition-opacity duration-200 hover:opacity-90"
       >
         <Mail className="size-6" />

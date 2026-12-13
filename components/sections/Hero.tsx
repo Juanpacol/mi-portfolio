@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { email, hero, socials } from "@/data/content";
+import { email, socials } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/Icons";
 
 const icons: Record<string, React.ReactNode> = {
@@ -11,6 +12,7 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 export function Hero() {
+  const { hero, ui } = useContent();
   return (
     <section className="flex min-h-screen flex-col items-center justify-center px-6 py-24 text-center">
       <motion.div
@@ -21,7 +23,7 @@ export function Hero() {
       >
         <div className="relative">
           <div className="size-28 overflow-hidden rounded-[28px] bg-neutral-100">
-            <img src="/avatar.svg" alt="Avatar de Juan Pablo" className="size-full object-cover" />
+            <img src="/avatar.svg" alt={ui.hero.avatarAlt} className="size-full object-cover" />
           </div>
           <span className="absolute -bottom-1 -right-1 size-4 rounded-full border-[3px] border-white bg-green-500" />
         </div>
@@ -49,13 +51,13 @@ export function Hero() {
             href={`mailto:${email}`}
             className="rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-85"
           >
-            Hablemos
+            {ui.hero.cta}
           </a>
           <a
             href="#proyectos"
             className="rounded-full bg-neutral-100 px-6 py-3 text-sm font-medium text-neutral-900 transition-colors duration-200 hover:bg-neutral-200"
           >
-            Ver proyectos
+            {ui.hero.projects}
           </a>
         </div>
         <div className="flex items-center gap-3">

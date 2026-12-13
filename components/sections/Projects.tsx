@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { projects } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 // Framer original: carrusel por swipe, tarjetas vecinas atenuadas y puntos de paginación.
 export function Projects() {
+  const { projects, ui } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -36,7 +37,7 @@ export function Projects() {
     <section id="proyectos" className="py-20">
       <div className="mx-auto flex w-full max-w-4xl items-end justify-between px-6">
         <FadeIn>
-          <SectionHeading eyebrow="Experiencia" title="Proyectos" />
+          <SectionHeading eyebrow={ui.projects.eyebrow} title={ui.projects.title} />
         </FadeIn>
         <a
           href="https://github.com/Juanpacol?tab=repositories"
@@ -44,7 +45,7 @@ export function Projects() {
           rel="noopener noreferrer"
           className="mb-8 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-85"
         >
-          Ver todos
+          {ui.projects.all}
         </a>
       </div>
       <div
@@ -69,7 +70,7 @@ export function Projects() {
                     rel="noopener noreferrer"
                     className="rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-80"
                   >
-                    Ver demo
+                    {ui.projects.demo}
                   </a>
                 )}
                 <a
@@ -80,13 +81,13 @@ export function Projects() {
                     p.demo ? "bg-white text-neutral-900" : "bg-neutral-950 text-white"
                   }`}
                 >
-                  Código
+                  {ui.projects.code}
                 </a>
               </div>
             </div>
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 md:flex-1">
               {p.image ? (
-                <img src={p.image} alt={`Captura de ${p.name}`} className="size-full object-cover object-top" />
+                <img src={p.image} alt={`${ui.projects.shotOf} ${p.name}`} className="size-full object-cover object-top" />
               ) : (
                 <div className={`size-full bg-gradient-to-br ${p.gradient}`} aria-hidden />
               )}
@@ -98,7 +99,7 @@ export function Projects() {
         {projects.map((p, i) => (
           <button
             key={p.name}
-            aria-label={`Ir a ${p.name}`}
+            aria-label={`${ui.projects.goTo} ${p.name}`}
             onClick={() => goTo(i)}
             className={`size-2 rounded-full transition-colors duration-300 ${
               i === active ? "bg-neutral-800" : "bg-neutral-300"

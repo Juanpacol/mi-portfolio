@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { about, techStack } from "@/data/content";
+import { useContent } from "@/lib/i18n";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { FadeIn } from "@/components/ui/FadeIn";
 
@@ -32,8 +32,43 @@ function Rotator({ items }: { items: string[] }) {
   );
 }
 
+const tokenRe = /(\bdef\b|\bwhile\b|\breturn\b|\b\w+(?=\()|\+ \w+$)/;
+
+function Token({ text }: { text: string }) {
+  if (/^(def|while|return)$/.test(text)) return <span className="text-violet-600">{text}</span>;
+  if (text.startsWith("+ "))
+    return (
+      <span className="rounded bg-emerald-100 px-1 font-semibold text-emerald-700">{text}</span>
+    );
+  if (/^\w+$/.test(text)) return <span className="text-blue-600">{text}</span>;
+  return <>{text}</>;
+}
+
+function CodeWindow({ code }: { code: string }) {
+  const filename = `${code.match(/def (\w+)/)?.[1] ?? "code"}.py`;
+  return (
+    <div className="mt-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+      <div className="flex items-center gap-1.5 border-b border-neutral-100 px-4 py-2.5">
+        <span className="size-2.5 rounded-full bg-red-400/80" />
+        <span className="size-2.5 rounded-full bg-yellow-400/80" />
+        <span className="size-2.5 rounded-full bg-green-400/80" />
+        <span className="ml-3 font-mono text-xs text-neutral-400">{filename}</span>
+      </div>
+      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-neutral-700">
+        {code.split("\n").map((line, i) => (
+          <div key={i}>
+            {line.split(tokenRe).map((part, k) => (
+              <Token key={k} text={part} />
+            ))}
+          </div>
+        ))}
+      </pre>
+    </div>
+  );
+}
+
 function Experience() {
-  const { label, roles } = about.experience;
+  const { label, roles } = useContent().about.experience;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -80,6 +115,7 @@ function Experience() {
 }
 
 export function About() {
+  const { about, techStack, ui } = useContent();
   const tools = techStack.flatMap((g) => g.items);
   return (
     <section id="about" className="px-6 py-16">
@@ -91,7 +127,7 @@ export function About() {
           </h2>
           <img
             src="/juan.png"
-            alt="Juan Pablo Botero"
+            alt={ui.about.photoAlt}
             className="mx-auto size-44 rounded-3xl object-cover shadow-sm"
           />
         </FadeIn>
@@ -108,9 +144,7 @@ export function About() {
             <span className="text-neutral-950">{about.inspires.strong}</span>
             <span className="text-neutral-500">{about.inspires.muted}</span>
           </h3>
-          <pre className="mt-6 overflow-hidden rounded-2xl bg-white p-4 font-mono text-xs leading-relaxed text-neutral-700 shadow-sm [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
-            {about.code}
-          </pre>
+          <CodeWindow code={about.code} />
         </FadeIn>
 
         <FadeIn distance={48} delay={0.08} className={`${card} flex flex-col justify-between gap-12 px-0 md:col-span-2`}>
@@ -128,7 +162,7 @@ export function About() {
         </FadeIn>
 
         <FadeIn distance={48} delay={0.16} className={`${card} md:col-span-3`}>
-          <p className="mb-3 text-sm text-neutral-500">También me gusta…</p>
+          <p className="mb-3 text-sm text-neutral-500">{ui.about.alsoLike}</p>
           <Rotator items={about.alsoLike} />
         </FadeIn>
       </div>
