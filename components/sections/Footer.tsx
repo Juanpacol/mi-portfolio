@@ -9,11 +9,11 @@ export function Footer() {
   return (
     <footer className="px-6 pb-40 pt-20">
       <div className="mx-auto w-full max-w-4xl">
-        <FadeIn className="rounded-[32px] bg-neutral-100 p-10 text-center">
+        <FadeIn className="rounded-[32px] bg-neutral-100 p-6 text-center sm:p-10">
           <h2 className="text-4xl font-semibold tracking-tight">{ui.footer.title}</h2>
           <a
             href={`mailto:${email}`}
-            className="mt-4 inline-block text-neutral-500 transition-colors hover:text-neutral-950"
+            className="mt-4 inline-block break-all text-sm text-neutral-500 sm:text-base transition-colors hover:text-neutral-950"
           >
             {email}
           </a>

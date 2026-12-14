@@ -120,7 +120,7 @@ export function About() {
   return (
     <section id="about" className="px-6 py-16">
       <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-4 md:grid-cols-5">
-        <FadeIn distance={48} className={`${card} flex min-h-[420px] flex-col justify-between md:col-span-2 md:row-span-2`}>
+        <FadeIn distance={48} className={`${card} flex min-h-[420px] flex-col justify-between gap-8 md:col-span-2 md:row-span-2`}>
           <h2 className="text-4xl font-semibold leading-tight tracking-tight">
             <span className="text-neutral-950">{about.headline}</span>{" "}
             <span className="text-neutral-500">{about.headlineMuted}</span>
