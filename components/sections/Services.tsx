@@ -7,6 +7,7 @@ import { email } from "@/data/content";
 import { useContent } from "@/lib/i18n";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { ProjectVideo } from "@/components/ui/ProjectVideo";
 
 const icons = { app: AppWindow, ai: Sparkles, cloud: Cloud, rocket: Rocket };
 
@@ -56,6 +57,9 @@ export function Services() {
                       >
                         <div className="flex flex-col items-start gap-5 px-6 pb-6 md:pl-[5.5rem]">
                           <p className="text-neutral-600">{s.detail}</p>
+                          {"video" in s && s.video && (
+                            <ProjectVideo video={s.video} label={`Demo: ${s.name}`} className="rounded-2xl" />
+                          )}
                           <div>
                             <p className="mb-2 text-xs font-medium uppercase tracking-widest text-neutral-400">
                               {ui.services.includes}

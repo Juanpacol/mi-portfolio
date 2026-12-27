@@ -1,3 +1,4 @@
+import type { Video } from "@/components/ui/ProjectVideo";
 export const siteMeta = {
   name: "Juan Pablo Botero",
   title: "Juan Pablo Botero — AI Engineer",
@@ -51,12 +52,15 @@ export const about = {
   alsoLike: ["Entrenar en el gym 🏋️", "Leer para mejorar 📚", "Salir a trotar 🏃", "Fuerza y resistencia 💪"],
 };
 
+const sephirothVideo: Video = { src: "/proyectos/sephiroth-demo.mp4", poster: "/proyectos/sephiroth-demo.jpg" };
+
 export type Project = {
   name: string;
   description: string;
   href: string;
   demo?: string;
   image?: string;
+  video?: Video;
   gradient: string;
 };
 
@@ -68,6 +72,7 @@ export const projects: Project[] = [
     href: "https://github.com/Juanpacol/SEPHIROTH",
     demo: "https://sephiroth-beta.vercel.app",
     image: "/proyectos/sephiroth.jpg",
+    video: sephirothVideo,
     gradient: "from-violet-500 to-indigo-600",
   },
   {
@@ -77,6 +82,7 @@ export const projects: Project[] = [
     href: "https://github.com/Juanpacol/Ether",
     demo: "https://ether-self-five.vercel.app",
     image: "/proyectos/ether.jpg",
+    video: { src: "/proyectos/ether-demo.mp4", poster: "/proyectos/ether-demo.jpg" },
     gradient: "from-sky-500 to-blue-600",
   },
   {
@@ -86,6 +92,7 @@ export const projects: Project[] = [
     href: "https://github.com/Juanpacol/TEA-8",
     demo: "https://tea-8.vercel.app",
     image: "/proyectos/tea8.jpg",
+    video: { src: "/proyectos/tea8-demo.mp4", poster: "/proyectos/tea8-demo.jpg" },
     gradient: "from-emerald-500 to-teal-600",
   },
   {
@@ -95,6 +102,7 @@ export const projects: Project[] = [
     href: "https://github.com/Juanpacol/LikeJennie-",
     demo: "https://like-jennie-seven.vercel.app",
     image: "/proyectos/likejennie.jpg",
+    video: { src: "/proyectos/likejennie-demo.mp4", poster: "/proyectos/likejennie-demo.jpg" },
     gradient: "from-red-500 to-rose-600",
   },
 ];
@@ -206,6 +214,7 @@ export const services = {
     {
       icon: "ai",
       name: "IA para tu negocio",
+      video: sephirothVideo,
       desc: "Asistentes y automatizaciones con IA.",
       detail: "Pongo la IA a trabajar en tus procesos, con resultados que se pueden verificar.",
       includes: [

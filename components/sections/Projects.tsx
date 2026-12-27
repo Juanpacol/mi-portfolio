@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useContent } from "@/lib/i18n";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { ProjectVideo } from "@/components/ui/ProjectVideo";
 
 // Framer original: carrusel por swipe, tarjetas vecinas atenuadas y puntos de paginación.
 export function Projects() {
@@ -85,8 +86,10 @@ export function Projects() {
                 </a>
               </div>
             </div>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 md:flex-1">
-              {p.image ? (
+            <div className={`relative w-full overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 md:flex-1 ${p.video ? "aspect-video" : "aspect-[16/10]"}`}>
+              {p.video ? (
+                <ProjectVideo video={p.video} label={`Demo: ${p.name}`} />
+              ) : p.image ? (
                 <img src={p.image} alt={`${ui.projects.shotOf} ${p.name}`} className="size-full object-cover object-top" />
               ) : (
                 <div className={`size-full bg-gradient-to-br ${p.gradient}`} aria-hidden />
