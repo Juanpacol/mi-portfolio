@@ -1,7 +1,7 @@
 import type { Video } from "@/components/ui/ProjectVideo";
 export const siteMeta = {
   name: "Juan Pablo Botero",
-  title: "Juan Pablo Botero — AI Engineer",
+  title: "Juan Pablo Botero — AI Forward Deployed Engineer",
   description:
     "Portfolio de Juan Pablo Botero: ingeniería de IA, agentes inteligentes y sistemas de machine learning.",
 };
@@ -9,9 +9,9 @@ export const siteMeta = {
 export const hero = {
   greeting: "Hola, soy Juan Pablo",
   wave: "👋",
-  tagline: "Llevo la IA del demo a producción.",
-  claim: "Sistemas que te dicen qué verificaron y qué no.",
-  availability: "Abierto a colaboraciones y proyectos puntuales",
+  tagline: "AI Forward Deployed Engineer",
+  claim: "Construyo agentes de IA para equipos remotos, del problema a producción.",
+  availability: "Abierto a equipos remotos y proyectos puntuales",
   education: "Ingeniería Informática · 8.º semestre · Politécnico Jaime Isaza Cadavid",
   location: "Medellín, Colombia",
   initials: "JP",
@@ -39,18 +39,7 @@ export const about = {
       { title: "Data Sport Operator", company: "Genius Sports" },
     ],
   },
-  inspires: {
-    label: "¿Qué me inspira?",
-    strong: "Mi ambición es simple:",
-    muted: " que cada entrega supere lo que esperabas.",
-  },
-  code: `def entregar(proyecto):
-    resultado = construir(proyecto)
-    while resultado < expectativa:
-        resultado = mejorar(resultado)
-    return resultado + extra`,
   focus: { strong: "Código limpio", muted: " y arquitectura de agentes" },
-  alsoLike: ["Entrenar en el gym 🏋️", "Leer para mejorar 📚", "Salir a trotar 🏃", "Fuerza y resistencia 💪"],
 };
 
 const sephirothVideo: Video = { src: "/proyectos/sephiroth-demo.mp4", poster: "/proyectos/sephiroth-demo.jpg" };
@@ -58,6 +47,7 @@ const sephirothVideo: Video = { src: "/proyectos/sephiroth-demo.mp4", poster: "/
 export type Project = {
   name: string;
   description: string;
+  stack: string[];
   metric: string;
   metricLabel: string;
   href: string;
@@ -72,8 +62,9 @@ export const projects: Project[] = [
     name: "SEPHIROTH",
     metric: "Evidencia citada",
     metricLabel: "Cada respuesta trae su fuente · Gemini + MCP",
+    stack: ["Python", "FastAPI", "Gemini", "MCP", "PostgreSQL"],
     description:
-      "Plataforma de apoyo a decisiones clínicas con agentes de IA: extracción de entidades, análisis de imágenes, interacciones de fármacos y evidencia citada. Gemini + MCP.",
+      "Agentes de IA que apoyan decisiones clínicas y citan la evidencia de cada respuesta.",
     href: "https://github.com/Juanpacol/SEPHIROTH",
     demo: "https://sephiroth-beta.vercel.app",
     image: "/proyectos/sephiroth.jpg",
@@ -84,8 +75,9 @@ export const projects: Project[] = [
     name: "Ether",
     metric: "46★",
     metricLabel: "En GitHub · Top 100 hackathon de Meta",
+    stack: ["FastAPI", "Next.js", "EfficientNet", "PostgreSQL", "Cloud Run"],
     description:
-      "Segunda opinión con IA para tumores cerebrales en MRI: radiomics + EfficientNet. Top 100 del hackathon de Meta. Prototipo, no es un dispositivo médico.",
+      "Segunda opinión con IA para tumores cerebrales en MRI. Prototipo, no es un dispositivo médico.",
     href: "https://github.com/Juanpacol/Ether",
     demo: "https://ether-self-five.vercel.app",
     image: "/proyectos/ether.jpg",
@@ -96,8 +88,9 @@ export const projects: Project[] = [
     name: "TEA-8",
     metric: "Top 9",
     metricLabel: "NASA Space Apps 2026 Medellín",
+    stack: ["Python", "React", "TypeScript", "Cloud Run"],
     description:
-      "Decisiones de rotación de cultivos respaldadas con datos reales de NASA y USDA, con la evidencia detrás de cada afirmación. Top 9 en NASA Space Apps 2026 Medellín.",
+      "Rotación de cultivos decidida con datos de NASA y USDA, con la evidencia de cada cifra.",
     href: "https://github.com/Juanpacol/TEA-8",
     demo: "https://tea-8.vercel.app",
     image: "/proyectos/tea8.jpg",
@@ -108,8 +101,9 @@ export const projects: Project[] = [
     name: "LikeJennie",
     metric: "Full-stack",
     metricLabel: "Catálogo, carrito y cuentas",
+    stack: ["React", "Node.js", "Prisma", "Supabase"],
     description:
-      "E-commerce de streetwear full-stack para practicar diseño web y de producto: catálogo, carrito y cuentas. React + Node + Prisma + Supabase.",
+      "Tienda de streetwear full-stack con catálogo, carrito y cuentas. Proyecto de práctica.",
     href: "https://github.com/Juanpacol/LikeJennie-",
     demo: "https://like-jennie-seven.vercel.app",
     image: "/proyectos/likejennie.jpg",
@@ -125,6 +119,25 @@ export const techStack: { label: string; items: { name: string; desc: string; co
       { name: "Python", desc: "Lenguaje principal para IA y backend", color: "#3776ab" },
       { name: "PyTorch", desc: "Modelos y redes neuronales", color: "#ee4c2c" },
       { name: "Claude", desc: "Agentes y herramientas con LLMs", color: "#d97757" },
+      { name: "LangGraph", desc: "Orquestación de agentes", color: "#1c3c3c" },
+    ],
+  },
+  {
+    label: "Backend y datos",
+    items: [
+      { name: "FastAPI", desc: "APIs en Python para modelos y agentes", color: "#009688" },
+      { name: "Rust", desc: "Servicios rápidos y confiables", color: "#111111" },
+      { name: "Node.js", desc: "Runtime de JavaScript para servidores", color: "#5fa04e" },
+      { name: "PostgreSQL", desc: "Base de datos relacional", color: "#4169e1" },
+    ],
+  },
+  {
+    label: "Nube y herramientas",
+    items: [
+      { name: "AWS", desc: "Infraestructura en la nube", color: "#ff9900" },
+      { name: "Google Cloud", desc: "Serverless, Cloud Run e IAM", color: "#4285f4" },
+      { name: "Docker", desc: "Contenedores para entornos aislados", color: "#2496ed" },
+      { name: "Git & GitHub", desc: "Control de versiones y colaboración", color: "#24292f" },
     ],
   },
   {
@@ -134,15 +147,6 @@ export const techStack: { label: string; items: { name: string; desc: string; co
       { name: "React", desc: "Interfaces rápidas e interactivas", color: "#149eca" },
       { name: "Next.js", desc: "Framework de React con routing y SSR", color: "#111111" },
       { name: "Tailwind CSS", desc: "Estilos utilitarios", color: "#0ea5b7" },
-    ],
-  },
-  {
-    label: "Backend y herramientas",
-    items: [
-      { name: "Node.js", desc: "Runtime de JavaScript para servidores", color: "#5fa04e" },
-      { name: "AWS", desc: "Infraestructura en la nube", color: "#ff9900" },
-      { name: "Docker", desc: "Contenedores para entornos aislados", color: "#2496ed" },
-      { name: "Git & GitHub", desc: "Control de versiones y colaboración", color: "#24292f" },
     ],
   },
 ];
@@ -282,7 +286,7 @@ export const services = {
     },
   ],
   process: [
-    { step: "1", name: "Hablamos", desc: "Entiendo tu problema y qué resultado necesitas." },
+    { step: "1", name: "Hablamos", desc: "Entiendo tu problema y dejamos alcance y acuerdo por escrito antes de empezar." },
     { step: "2", name: "Prototipo", desc: "Te muestro una demo rápida para validar la idea." },
     { step: "3", name: "Entrega", desc: "Un sistema verificado, listo para usar." },
   ],
@@ -315,7 +319,7 @@ export const caseStudy = {
 
 export const ui = {
   hero: { cta: "Hablemos", projects: "Ver proyectos", cv: "Descargar CV (inglés)", avatarAlt: "Avatar de Juan Pablo" },
-  about: { alsoLike: "También me gusta…", photoAlt: "Juan Pablo Botero" },
+  about: { photoAlt: "Juan Pablo Botero" },
   services: { includes: "Incluye", idealFor: "Ideal para: ", examples: "Ejemplos", cta: "Cuéntame tu proyecto" },
   achievements: { eyebrow: "Logros", title: "Certificaciones y eventos" },
   projects: { eyebrow: "Experiencia", title: "Proyectos", all: "Ver todos", demo: "Ver demo", code: "Código", shotOf: "Captura de", goTo: "Ir a" },

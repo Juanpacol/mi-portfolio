@@ -13,56 +13,40 @@ export const en: Content = {
   hero: {
     ...es.hero,
     greeting: "Hi, I'm Juan Pablo",
-    tagline: "I take AI from demo to production.",
-    claim: "Systems that tell you what they verified and what they didn't.",
-    availability: "Open to collaborations and one-off projects",
-    education: "Computer Engineering · 8th semester · Politécnico Jaime Isaza Cadavid",
+    tagline: "AI Forward Deployed Engineer",
+    claim: "I build AI agents for remote teams, from the problem to production.",
+    availability: "Open to remote teams and one-off projects",
+    education: "Computer Science · 8th semester · Politécnico Jaime Isaza Cadavid",
   },
   about: {
     ...es.about,
     headline: "I build AI systems",
     headlineMuted: "that reason, verify, and can be audited.",
     experience: { ...es.about.experience, label: "Work experience" },
-    inspires: {
-      label: "What inspires me?",
-      strong: "My ambition is simple:",
-      muted: " every delivery should exceed what you expected.",
-    },
-    code: `def deliver(project):
-    result = build(project)
-    while result < expectation:
-        result = improve(result)
-    return result + extra`,
     focus: { strong: "Clean code", muted: " and agent architecture" },
-    alsoLike: [
-      "Training at the gym 🏋️",
-      "Reading to get better 📚",
-      "Going for a run 🏃",
-      "Strength and endurance 💪",
-    ],
   },
   projects: by(es.projects, [
     {
       metric: "Cited evidence",
       metricLabel: "Every answer carries its source · Gemini + MCP",
       description:
-        "Clinical decision-support platform with AI agents: entity extraction, image analysis, drug interactions and cited evidence. Gemini + MCP.",
+        "AI agents that support clinical decisions and cite the evidence behind every answer.",
     },
     {
       metricLabel: "On GitHub · Top 100 at Meta's hackathon",
       description:
-        "AI second opinion for brain tumors on MRI: radiomics + EfficientNet. Top 100 at the Meta hackathon. Prototype, not a medical device.",
+        "AI second opinion for brain tumors on MRI. Prototype, not a medical device.",
     },
     {
       metricLabel: "NASA Space Apps 2026 Medellín",
       description:
-        "Crop-rotation decisions backed by real NASA and USDA data, with the evidence behind every claim. Top 9 at NASA Space Apps 2026 Medellín.",
+        "Crop-rotation decisions from NASA and USDA data, with the evidence behind every number.",
     },
     {
       metric: "Full-stack",
       metricLabel: "Catalog, cart and accounts",
       description:
-        "Full-stack streetwear e-commerce built to practice web and product design: catalog, cart and accounts. React + Node + Prisma + Supabase.",
+        "Full-stack streetwear store with catalog, cart and accounts. Practice project.",
     },
   ]),
   techStack: [
@@ -72,24 +56,34 @@ export const en: Content = {
         { desc: "Main language for AI and backend" },
         { desc: "Models and neural networks" },
         { desc: "Agents and tools with LLMs" },
+        { desc: "Agent orchestration" },
+      ]),
+    },
+    {
+      label: "Backend and data",
+      items: by(es.techStack[1].items, [
+        { desc: "Python APIs for models and agents" },
+        { desc: "Fast, reliable services" },
+        { desc: "JavaScript runtime for servers" },
+        { desc: "Relational database" },
+      ]),
+    },
+    {
+      label: "Cloud and tools",
+      items: by(es.techStack[2].items, [
+        { desc: "Cloud infrastructure" },
+        { desc: "Serverless, Cloud Run and IAM" },
+        { desc: "Containers for isolated environments" },
+        { desc: "Version control and collaboration" },
       ]),
     },
     {
       label: "Frontend",
-      items: by(es.techStack[1].items, [
+      items: by(es.techStack[3].items, [
         { desc: "Typed JavaScript for safer code" },
         { desc: "Fast, interactive interfaces" },
         { desc: "React framework with routing and SSR" },
         { desc: "Utility-first styling" },
-      ]),
-    },
-    {
-      label: "Backend and tools",
-      items: by(es.techStack[2].items, [
-        { desc: "JavaScript runtime for servers" },
-        { desc: "Cloud infrastructure" },
-        { desc: "Containers for isolated environments" },
-        { desc: "Version control and collaboration" },
       ]),
     },
   ],
@@ -177,7 +171,7 @@ export const en: Content = {
     processTitle: "Three steps",
     processTitleMuted: "and you always know where your project stands.",
     process: by(es.services.process, [
-      { name: "We talk", desc: "I understand your problem and the result you need." },
+      { name: "We talk", desc: "I understand your problem and we agree the scope in writing before starting." },
       { name: "Prototype", desc: "I show you a quick demo to validate the idea." },
       { name: "Delivery", desc: "A verified system, ready to use." },
     ]),
@@ -210,7 +204,7 @@ export const en: Content = {
   },
   ui: {
     hero: { cta: "Let's talk", projects: "See projects", cv: "Download CV", avatarAlt: "Juan Pablo's avatar" },
-    about: { alsoLike: "I also like…", photoAlt: "Juan Pablo Botero" },
+    about: { photoAlt: "Juan Pablo Botero" },
     services: { includes: "Includes", idealFor: "Ideal for: ", examples: "Examples", cta: "Tell me about your project" },
     achievements: { eyebrow: "Achievements", title: "Certifications and events" },
     projects: { eyebrow: "Work", title: "Projects", all: "See all", demo: "View demo", code: "Code", shotOf: "Screenshot of", goTo: "Go to" },

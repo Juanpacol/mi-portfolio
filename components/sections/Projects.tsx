@@ -67,6 +67,13 @@ export function Projects() {
                 <p className="mt-1 text-sm text-neutral-500">{p.metricLabel}</p>
               </div>
               <p className="text-sm leading-relaxed text-neutral-500">{p.description}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {p.stack.map((s) => (
+                  <li key={s} className="rounded-full bg-neutral-200/70 px-2.5 py-1 text-xs text-neutral-700">
+                    {s}
+                  </li>
+                ))}
+              </ul>
               <div className="mt-2 flex flex-wrap items-center gap-5">
                 {p.demo && (
                   <a

@@ -14,13 +14,13 @@ export default function Home() {
   return (
     <div id="top" className="flex flex-1 flex-col bg-white">
       <Hero />
+      <Projects />
+      <CaseStudy />
+      <TechStack />
+      <Achievements />
       <About />
       <Services />
       <Process />
-      <CaseStudy />
-      <Achievements />
-      <Projects />
-      <TechStack />
       <Footer />
       <Dock />
       <LanguageToggle />

@@ -1,6 +1,11 @@
 import {
   siClaude,
   siDocker,
+  siFastapi,
+  siGooglecloud,
+  siLanggraph,
+  siPostgresql,
+  siRust,
   siGithub,
   siNextdotjs,
   siNodedotjs,
@@ -21,6 +26,11 @@ const icons: Record<string, { path: string; hex: string }> = {
   "Tailwind CSS": siTailwindcss,
   "Node.js": siNodedotjs,
   Docker: siDocker,
+  FastAPI: siFastapi,
+  "Google Cloud": siGooglecloud,
+  LangGraph: siLanggraph,
+  PostgreSQL: siPostgresql,
+  Rust: siRust,
   "Git & GitHub": siGithub,
 };
 

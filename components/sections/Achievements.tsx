@@ -46,26 +46,11 @@ export function Achievements() {
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {events.map((e, i) => {
             const body = (
-              <>
-                <div
-                  className={`overflow-hidden rounded-3xl bg-white ${
-                    "wide" in e && e.wide ? "aspect-[3/2]" : "aspect-square"
-                  }`}
-                >
-                  <img
-                    src={e.photo}
-                    alt={e.alt}
-                    className={`size-full object-cover ${
-                      "wide" in e && e.wide ? "object-center" : "scale-[1.08]"
-                    }`}
-                  />
-                </div>
-                <div className="mt-5 flex flex-col gap-2">
-                  <span className="text-xs font-medium text-neutral-500">{e.badge}</span>
-                  <h3 className="text-xl font-semibold tracking-tight">{e.name}</h3>
-                  <p className="text-sm leading-relaxed text-neutral-500">{e.detail}</p>
-                </div>
-              </>
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-medium text-neutral-500">{e.badge}</span>
+                <h3 className="text-base font-semibold tracking-tight">{e.name}</h3>
+                <p className="text-sm leading-relaxed text-neutral-500">{e.detail}</p>
+              </div>
             );
             return (
               <FadeIn key={e.name} delay={i * 0.08} distance={48} className="h-full">
@@ -74,12 +59,12 @@ export function Achievements() {
                     href={e.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block h-full rounded-[32px] bg-neutral-100 p-4 pb-6 transition-colors duration-200 hover:bg-neutral-200/70"
+                    className="block h-full rounded-[32px] bg-neutral-100 p-6 transition-colors duration-200 hover:bg-neutral-200/70"
                   >
                     {body}
                   </a>
                 ) : (
-                  <div className="h-full rounded-[32px] bg-neutral-100 p-4 pb-6">{body}</div>
+                  <div className="h-full rounded-[32px] bg-neutral-100 p-6">{body}</div>
                 )}
               </FadeIn>
             );

@@ -8,65 +8,6 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 const card = "rounded-[32px] bg-neutral-100 p-8 overflow-hidden";
 
-function Rotator({ items }: { items: string[] }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % items.length), 2200);
-    return () => clearInterval(t);
-  }, [items.length]);
-  return (
-    <div className="h-12 overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={i}
-          initial={{ y: 24, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -24, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="text-4xl font-semibold tracking-tight text-neutral-950"
-        >
-          {items[i]}
-        </motion.p>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-const tokenRe = /(\bdef\b|\bwhile\b|\breturn\b|\b\w+(?=\()|\+ \w+$)/;
-
-function Token({ text }: { text: string }) {
-  if (/^(def|while|return)$/.test(text)) return <span className="text-violet-600">{text}</span>;
-  if (text.startsWith("+ "))
-    return (
-      <span className="rounded bg-emerald-100 px-1 font-semibold text-emerald-700">{text}</span>
-    );
-  if (/^\w+$/.test(text)) return <span className="text-blue-600">{text}</span>;
-  return <>{text}</>;
-}
-
-function CodeWindow({ code }: { code: string }) {
-  const filename = `${code.match(/def (\w+)/)?.[1] ?? "code"}.py`;
-  return (
-    <div className="mt-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
-      <div className="flex items-center gap-1.5 border-b border-neutral-100 px-4 py-2.5">
-        <span className="size-2.5 rounded-full bg-red-400/80" />
-        <span className="size-2.5 rounded-full bg-yellow-400/80" />
-        <span className="size-2.5 rounded-full bg-green-400/80" />
-        <span className="ml-3 font-mono text-xs text-neutral-400">{filename}</span>
-      </div>
-      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-neutral-700">
-        {code.split("\n").map((line, i) => (
-          <div key={i}>
-            {line.split(tokenRe).map((part, k) => (
-              <Token key={k} text={part} />
-            ))}
-          </div>
-        ))}
-      </pre>
-    </div>
-  );
-}
-
 function Experience() {
   const { label, roles } = useContent().about.experience;
   const [i, setI] = useState(0);
@@ -136,18 +77,7 @@ export function About() {
           <Experience />
         </FadeIn>
 
-        <FadeIn distance={48} delay={0.16} className={`${card} md:col-span-3`}>
-          <span className="text-xs font-medium uppercase tracking-widest text-neutral-500">
-            {about.inspires.label}
-          </span>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight">
-            <span className="text-neutral-950">{about.inspires.strong}</span>
-            <span className="text-neutral-500">{about.inspires.muted}</span>
-          </h3>
-          <CodeWindow code={about.code} />
-        </FadeIn>
-
-        <FadeIn distance={48} delay={0.08} className={`${card} flex flex-col justify-between gap-12 px-0 md:col-span-2`}>
+        <FadeIn distance={48} delay={0.08} className={`${card} flex flex-col justify-between gap-12 px-0 md:col-span-3`}>
           <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
             <div className="marquee flex w-max gap-3">
               {[...tools, ...tools].map((t, k) => (
@@ -161,10 +91,6 @@ export function About() {
           </p>
         </FadeIn>
 
-        <FadeIn distance={48} delay={0.16} className={`${card} md:col-span-3`}>
-          <p className="mb-3 text-sm text-neutral-500">{ui.about.alsoLike}</p>
-          <Rotator items={about.alsoLike} />
-        </FadeIn>
       </div>
     </section>
   );
