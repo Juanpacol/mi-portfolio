@@ -9,7 +9,8 @@ export const siteMeta = {
 export const hero = {
   greeting: "Hola, soy Juan Pablo",
   wave: "👋",
-  tagline: "Llevo la IA del demo a producción, sin humo.",
+  tagline: "Llevo la IA del demo a producción.",
+  claim: "Sistemas que te dicen qué verificaron y qué no.",
   availability: "Abierto a colaboraciones y proyectos puntuales",
   education: "Ingeniería Informática · 8.º semestre · Politécnico Jaime Isaza Cadavid",
   location: "Medellín, Colombia",
@@ -57,6 +58,8 @@ const sephirothVideo: Video = { src: "/proyectos/sephiroth-demo.mp4", poster: "/
 export type Project = {
   name: string;
   description: string;
+  metric: string;
+  metricLabel: string;
   href: string;
   demo?: string;
   image?: string;
@@ -67,6 +70,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "SEPHIROTH",
+    metric: "Evidencia citada",
+    metricLabel: "Cada respuesta trae su fuente · Gemini + MCP",
     description:
       "Plataforma de apoyo a decisiones clínicas con agentes de IA: extracción de entidades, análisis de imágenes, interacciones de fármacos y evidencia citada. Gemini + MCP.",
     href: "https://github.com/Juanpacol/SEPHIROTH",
@@ -77,6 +82,8 @@ export const projects: Project[] = [
   },
   {
     name: "Ether",
+    metric: "46★",
+    metricLabel: "En GitHub · Top 100 hackathon de Meta",
     description:
       "Segunda opinión con IA para tumores cerebrales en MRI: radiomics + EfficientNet. Top 100 del hackathon de Meta. Prototipo, no es un dispositivo médico.",
     href: "https://github.com/Juanpacol/Ether",
@@ -87,6 +94,8 @@ export const projects: Project[] = [
   },
   {
     name: "TEA-8",
+    metric: "Top 9",
+    metricLabel: "NASA Space Apps 2026 Medellín",
     description:
       "Decisiones de rotación de cultivos respaldadas con datos reales de NASA y USDA, con la evidencia detrás de cada afirmación. Top 9 en NASA Space Apps 2026 Medellín.",
     href: "https://github.com/Juanpacol/TEA-8",
@@ -97,6 +106,8 @@ export const projects: Project[] = [
   },
   {
     name: "LikeJennie",
+    metric: "Full-stack",
+    metricLabel: "Catálogo, carrito y cuentas",
     description:
       "E-commerce de streetwear full-stack para practicar diseño web y de producto: catálogo, carrito y cuentas. React + Node + Prisma + Supabase.",
     href: "https://github.com/Juanpacol/LikeJennie-",
@@ -275,6 +286,9 @@ export const services = {
     { step: "2", name: "Prototipo", desc: "Te muestro una demo rápida para validar la idea." },
     { step: "3", name: "Entrega", desc: "Un sistema verificado, listo para usar." },
   ],
+  processEyebrow: "Cómo trabajo",
+  processTitle: "Tres pasos",
+  processTitleMuted: "y sabes exactamente en qué va tu proyecto.",
 };
 
 export const caseStudy = {
@@ -300,7 +314,7 @@ export const caseStudy = {
 };
 
 export const ui = {
-  hero: { cta: "Hablemos", projects: "Ver proyectos", avatarAlt: "Avatar de Juan Pablo" },
+  hero: { cta: "Hablemos", projects: "Ver proyectos", cv: "Descargar CV (inglés)", avatarAlt: "Avatar de Juan Pablo" },
   about: { alsoLike: "También me gusta…", photoAlt: "Juan Pablo Botero" },
   services: { includes: "Incluye", idealFor: "Ideal para: ", examples: "Ejemplos", cta: "Cuéntame tu proyecto" },
   achievements: { eyebrow: "Logros", title: "Certificaciones y eventos" },

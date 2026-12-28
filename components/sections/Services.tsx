@@ -16,7 +16,7 @@ export function Services() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="servicios" className="px-6 py-20">
+    <section id="servicios" className="px-6 py-32">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn>
           <SectionHeading eyebrow={services.eyebrow} title={services.title} />
@@ -107,18 +107,6 @@ export function Services() {
               </FadeIn>
             );
           })}
-        </div>
-
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {services.process.map((p, i) => (
-            <FadeIn key={p.step} delay={i * 0.08}>
-              <span className="flex size-9 items-center justify-center rounded-full bg-neutral-950 text-sm font-semibold text-white">
-                {p.step}
-              </span>
-              <h4 className="mt-4 text-lg font-semibold">{p.name}</h4>
-              <p className="mt-1 text-sm text-neutral-500">{p.desc}</p>
-            </FadeIn>
-          ))}
         </div>
       </div>
     </section>

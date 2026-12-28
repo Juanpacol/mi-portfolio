@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 export function TechStack() {
   const { techStack, ui } = useContent();
   return (
-    <section className="px-6 py-20">
+    <section className="px-6 py-32">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn>
           <SectionHeading eyebrow={ui.tech.eyebrow} title={ui.tech.title} />

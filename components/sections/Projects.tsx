@@ -35,7 +35,7 @@ export function Projects() {
   };
 
   return (
-    <section id="proyectos" className="py-20">
+    <section id="proyectos" className="py-32">
       <div className="mx-auto flex w-full max-w-4xl items-end justify-between px-6">
         <FadeIn>
           <SectionHeading eyebrow={ui.projects.eyebrow} title={ui.projects.title} />
@@ -58,35 +58,41 @@ export function Projects() {
           <article
             key={p.name}
             style={{ opacity: i === active ? 1 : 0.4 }}
-            className="flex w-[85vw] max-w-4xl shrink-0 snap-center flex-col gap-8 overflow-hidden rounded-[32px] bg-neutral-100 p-8 transition-opacity duration-500 ease-out md:w-[56rem] md:flex-row md:items-center"
+            className="flex w-[85vw] max-w-4xl shrink-0 snap-center flex-col gap-8 overflow-hidden rounded-3xl bg-neutral-50 p-8 transition-opacity duration-500 ease-out md:w-[56rem] md:flex-row md:items-center"
           >
             <div className="flex flex-col items-start gap-4 md:w-[38%]">
-              <h3 className="text-4xl font-semibold tracking-tight">{p.name}</h3>
+              <h3 className="text-2xl font-semibold tracking-tight">{p.name}</h3>
+              <div>
+                <p className="text-4xl font-semibold tracking-tight text-neutral-950">{p.metric}</p>
+                <p className="mt-1 text-sm text-neutral-500">{p.metricLabel}</p>
+              </div>
               <p className="text-sm leading-relaxed text-neutral-500">{p.description}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap items-center gap-5">
                 {p.demo && (
                   <a
                     href={p.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-80"
+                    className="text-sm font-medium text-blue-600 transition-opacity duration-200 hover:opacity-70"
                   >
-                    {ui.projects.demo}
+                    {ui.projects.demo} ›
                   </a>
                 )}
                 <a
                   href={p.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded-full px-5 py-2.5 text-sm font-medium transition-opacity duration-200 hover:opacity-80 ${
-                    p.demo ? "bg-white text-neutral-900" : "bg-neutral-950 text-white"
-                  }`}
+                  className="text-sm font-medium text-blue-600 transition-opacity duration-200 hover:opacity-70"
                 >
-                  {ui.projects.code}
+                  {ui.projects.code} ›
                 </a>
               </div>
             </div>
-            <div className={`relative w-full overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 md:flex-1 ${p.video ? "aspect-video" : "aspect-[16/10]"}`}>
+            <div
+              className={`relative w-full overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 md:flex-1 ${
+                p.video ? "aspect-video" : "aspect-[16/10]"
+              }`}
+            >
               {p.video ? (
                 <ProjectVideo video={p.video} label={`Demo: ${p.name}`} />
               ) : p.image ? (

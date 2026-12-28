@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 export function CaseStudy() {
   const c = useContent().caseStudy;
   return (
-    <section id="caso" className="px-6 py-20">
+    <section id="caso" className="px-6 py-32">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn>
           <SectionHeading eyebrow={c.eyebrow} title={c.title} />

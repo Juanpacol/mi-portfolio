@@ -13,7 +13,8 @@ export const en: Content = {
   hero: {
     ...es.hero,
     greeting: "Hi, I'm Juan Pablo",
-    tagline: "I take AI from demo to production, no hype.",
+    tagline: "I take AI from demo to production.",
+    claim: "Systems that tell you what they verified and what they didn't.",
     availability: "Open to collaborations and one-off projects",
     education: "Computer Engineering · 8th semester · Politécnico Jaime Isaza Cadavid",
   },
@@ -42,18 +43,24 @@ export const en: Content = {
   },
   projects: by(es.projects, [
     {
+      metric: "Cited evidence",
+      metricLabel: "Every answer carries its source · Gemini + MCP",
       description:
         "Clinical decision-support platform with AI agents: entity extraction, image analysis, drug interactions and cited evidence. Gemini + MCP.",
     },
     {
+      metricLabel: "On GitHub · Top 100 at Meta's hackathon",
       description:
         "AI second opinion for brain tumors on MRI: radiomics + EfficientNet. Top 100 at the Meta hackathon. Prototype, not a medical device.",
     },
     {
+      metricLabel: "NASA Space Apps 2026 Medellín",
       description:
         "Crop-rotation decisions backed by real NASA and USDA data, with the evidence behind every claim. Top 9 at NASA Space Apps 2026 Medellín.",
     },
     {
+      metric: "Full-stack",
+      metricLabel: "Catalog, cart and accounts",
       description:
         "Full-stack streetwear e-commerce built to practice web and product design: catalog, cart and accounts. React + Node + Prisma + Supabase.",
     },
@@ -166,6 +173,9 @@ export const en: Content = {
         idealFor: "Ideas you want to validate with customers or investors before building them fully.",
       },
     ]),
+    processEyebrow: "How I work",
+    processTitle: "Three steps",
+    processTitleMuted: "and you always know where your project stands.",
     process: by(es.services.process, [
       { name: "We talk", desc: "I understand your problem and the result you need." },
       { name: "Prototype", desc: "I show you a quick demo to validate the idea." },
@@ -199,7 +209,7 @@ export const en: Content = {
     cta: "Have a similar process? Let's talk",
   },
   ui: {
-    hero: { cta: "Let's talk", projects: "See projects", avatarAlt: "Juan Pablo's avatar" },
+    hero: { cta: "Let's talk", projects: "See projects", cv: "Download CV", avatarAlt: "Juan Pablo's avatar" },
     about: { alsoLike: "I also like…", photoAlt: "Juan Pablo Botero" },
     services: { includes: "Includes", idealFor: "Ideal for: ", examples: "Examples", cta: "Tell me about your project" },
     achievements: { eyebrow: "Achievements", title: "Certifications and events" },

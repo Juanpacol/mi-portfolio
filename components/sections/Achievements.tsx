@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 export function Achievements() {
   const { certifications, events, ui } = useContent();
   return (
-    <section id="logros" className="px-6 py-20">
+    <section id="logros" className="px-6 py-32">
       <div className="mx-auto w-full max-w-4xl">
         <FadeIn>
           <SectionHeading eyebrow={ui.achievements.eyebrow} title={ui.achievements.title} />

@@ -39,6 +39,7 @@ export function Hero() {
           <br />
           <span className="text-neutral-500">{hero.tagline}</span>
         </h1>
+        <p className="-mt-2 max-w-xl text-xl leading-relaxed text-neutral-500">{hero.claim}</p>
         <p className="text-base text-neutral-800">
           {hero.education} <span className="text-neutral-400">|</span> {hero.location}
         </p>
@@ -58,6 +59,13 @@ export function Hero() {
             className="rounded-full bg-neutral-100 px-6 py-3 text-sm font-medium text-neutral-900 transition-colors duration-200 hover:bg-neutral-200"
           >
             {ui.hero.projects}
+          </a>
+          <a
+            href="/cv/CV_Juan_Pablo_Botero_EN.pdf"
+            download
+            className="rounded-full bg-neutral-100 px-6 py-3 text-sm font-medium text-neutral-900 transition-colors duration-200 hover:bg-neutral-200"
+          >
+            {ui.hero.cv}
           </a>
         </div>
         <div className="flex items-center gap-3">
