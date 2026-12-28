@@ -6,10 +6,23 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Achievements() {
-  const { certifications, events, ui } = useContent();
+  const { about, certifications, events, ui } = useContent();
   return (
     <section id="logros" className="px-6 py-32">
       <div className="mx-auto w-full max-w-4xl">
+        <FadeIn>
+          <div id="about" className="mb-16 scroll-mt-12">
+            <h3 className="mb-4 text-sm font-medium text-neutral-500">{about.experience.label}</h3>
+            <ul className="divide-y divide-neutral-200">
+              {about.experience.roles.map((r) => (
+                <li key={r.company} className="py-3 text-lg font-semibold tracking-tight text-neutral-950">
+                  {r.title} <span className="text-neutral-500">@ {r.company}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeIn>
+
         <FadeIn>
           <SectionHeading eyebrow={ui.achievements.eyebrow} title={ui.achievements.title} />
         </FadeIn>

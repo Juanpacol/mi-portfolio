@@ -204,12 +204,11 @@ export const en: Content = {
   },
   ui: {
     hero: { cta: "Let's talk", projects: "See projects", cv: "Download CV", avatarAlt: "Juan Pablo's avatar" },
-    about: { photoAlt: "Juan Pablo Botero" },
     services: { includes: "Includes", idealFor: "Ideal for: ", examples: "Examples", cta: "Tell me about your project" },
     achievements: { eyebrow: "Achievements", title: "Certifications and events" },
     projects: { eyebrow: "Work", title: "Projects", all: "See all", demo: "View demo", code: "Code", shotOf: "Screenshot of", goTo: "Go to" },
     tech: { eyebrow: "Tech stack", title: "What I use" },
     footer: { title: "Let's talk", line: "I like building useful AI systems." },
-    dock: { top: "Home", proyectos: "Projects", about: "About me", contact: "Contact" },
+    dock: { top: "Home", proyectos: "Projects", about: "Experience", contact: "Contact" },
   },
 };

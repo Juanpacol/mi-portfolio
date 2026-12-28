@@ -26,7 +26,8 @@ export function Dock() {
       let current = "top";
       let best = -1;
       for (const { id } of items) {
-        const top = document.getElementById(id)?.offsetTop ?? Infinity;
+        const el = document.getElementById(id);
+        const top = el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
         if (top <= y && top > best) {
           best = top;
           current = id;

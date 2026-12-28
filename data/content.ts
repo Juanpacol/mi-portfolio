@@ -319,13 +319,12 @@ export const caseStudy = {
 
 export const ui = {
   hero: { cta: "Hablemos", projects: "Ver proyectos", cv: "Descargar CV (inglés)", avatarAlt: "Avatar de Juan Pablo" },
-  about: { photoAlt: "Juan Pablo Botero" },
   services: { includes: "Incluye", idealFor: "Ideal para: ", examples: "Ejemplos", cta: "Cuéntame tu proyecto" },
   achievements: { eyebrow: "Logros", title: "Certificaciones y eventos" },
   projects: { eyebrow: "Experiencia", title: "Proyectos", all: "Ver todos", demo: "Ver demo", code: "Código", shotOf: "Captura de", goTo: "Ir a" },
   tech: { eyebrow: "Tech stack", title: "Lo que uso" },
   footer: { title: "Hablemos", line: "Me gusta construir sistemas de IA útiles." },
-  dock: { top: "Inicio", proyectos: "Proyectos", about: "Sobre mí", contact: "Contacto" },
+  dock: { top: "Inicio", proyectos: "Proyectos", about: "Experiencia", contact: "Contacto" },
 };
 
 export const es = {

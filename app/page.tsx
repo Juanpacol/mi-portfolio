@@ -1,5 +1,4 @@
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
 import { CaseStudy } from "@/components/sections/CaseStudy";
@@ -18,7 +17,6 @@ export default function Home() {
       <CaseStudy />
       <TechStack />
       <Achievements />
-      <About />
       <Services />
       <Process />
       <Footer />
