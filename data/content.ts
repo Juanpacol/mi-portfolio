@@ -186,7 +186,7 @@ export const events = [
     wide: true,
   },
   {
-    badge: "🛰 Top 9 · Líder de equipo",
+    badge: "🛰 Top 9 · Proyecto en solitario",
     name: "NASA Space Apps 2026 · Medellín",
     detail:
       "TEA-8: decisiones de rotación de cultivos respaldadas con datos reales de NASA y USDA.",

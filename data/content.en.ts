@@ -99,7 +99,7 @@ export const en: Content = {
       alt: "Ether screen: MRI viewer and panel with the prediction, confidence and safety checks",
     },
     {
-      badge: "🛰 Top 9 · Team lead",
+      badge: "🛰 Top 9 · Solo build",
       detail: "TEA-8: crop-rotation decisions backed by real NASA and USDA data.",
       alt: "Juan Pablo at NASA Space Apps Challenge Medellín",
     },
