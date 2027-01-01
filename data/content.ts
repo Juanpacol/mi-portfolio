@@ -321,7 +321,17 @@ export const ui = {
   hero: { cta: "Hablemos", projects: "Ver proyectos", cv: "Descargar CV (inglés)", avatarAlt: "Avatar de Juan Pablo" },
   services: { includes: "Incluye", idealFor: "Ideal para: ", examples: "Ejemplos", cta: "Cuéntame tu proyecto" },
   achievements: { eyebrow: "Logros", title: "Certificaciones y eventos" },
-  projects: { eyebrow: "Experiencia", title: "Proyectos", all: "Ver todos", demo: "Ver demo", code: "Código", shotOf: "Captura de", goTo: "Ir a" },
+  video: {
+    eyebrow: "Video",
+    title: "Edición de video",
+    name: "Vapor: spot de café",
+    description: "Proyecto de práctica para una marca de café ficticia: collage de recortes, paneles, transiciones, diseño de sonido y cortes al ritmo. Las pinturas y la música son de sus autores.",
+    reze: {
+      name: "Reze: fan edit de manga",
+      description: "Estudio personal, no es trabajo para un cliente. Edición de 12 s estilo manga cortada al ritmo: viñetas, color de semitono, parpadeo y pelo animados sobre dibujos fijos y mezcla de audio, hecha con código y ayuda de IA. Reze es de Chainsaw Man, de Tatsuki Fujimoto; dibujos, música y voz son de sus autores. Estilo basado en un video de Kyrowl Studio.",
+    },
+  },
+  projects: { eyebrow: "Experiencia", title: "Proyectos de IA", all: "Ver todos", demo: "Ver demo", code: "Código", shotOf: "Captura de", goTo: "Ir a" },
   tech: { eyebrow: "Tech stack", title: "Lo que uso" },
   footer: { title: "Hablemos", line: "Me gusta construir sistemas de IA útiles." },
   dock: { top: "Inicio", proyectos: "Proyectos", about: "Experiencia", contact: "Contacto" },
