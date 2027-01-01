@@ -4,6 +4,7 @@ import { Process } from "@/components/sections/Process";
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { Achievements } from "@/components/sections/Achievements";
 import { Projects } from "@/components/sections/Projects";
+import { VideoEditing } from "@/components/sections/VideoEditing";
 import { TechStack } from "@/components/sections/TechStack";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { Dock } from "@/components/ui/Dock";
@@ -14,6 +15,7 @@ export default function Home() {
     <div id="top" className="flex flex-1 flex-col bg-white">
       <Hero />
       <Projects />
+      <VideoEditing />
       <CaseStudy />
       <TechStack />
       <Achievements />

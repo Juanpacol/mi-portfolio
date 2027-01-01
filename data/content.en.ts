@@ -206,7 +206,17 @@ export const en: Content = {
     hero: { cta: "Let's talk", projects: "See projects", cv: "Download CV", avatarAlt: "Juan Pablo's avatar" },
     services: { includes: "Includes", idealFor: "Ideal for: ", examples: "Examples", cta: "Tell me about your project" },
     achievements: { eyebrow: "Achievements", title: "Certifications and events" },
-    projects: { eyebrow: "Work", title: "Projects", all: "See all", demo: "View demo", code: "Code", shotOf: "Screenshot of", goTo: "Go to" },
+    video: {
+      eyebrow: "Video",
+      title: "Video editing",
+      name: "Vapor: coffee spot",
+      description: "Practice project for a fictional coffee brand: cut-out collage, split panels, transitions, sound design and cuts timed to music. Paintings and music belong to their authors.",
+      reze: {
+        name: "Reze: manga fan edit (study)",
+        description: "Personal study, not client work. A 12-second manga-style edit cut to the beat: panel layouts, halftone color, blink and hair motion made from still drawings, and audio mix, built with code and AI assistance. Reze is from Chainsaw Man by Tatsuki Fujimoto; artwork, music and voice belong to their authors. Style based on a fan MV by Kyrowl Studio.",
+      },
+    },
+    projects: { eyebrow: "Work", title: "AI projects", all: "See all", demo: "View demo", code: "Code", shotOf: "Screenshot of", goTo: "Go to" },
     tech: { eyebrow: "Tech stack", title: "What I use" },
     footer: { title: "Let's talk", line: "I like building useful AI systems." },
     dock: { top: "Home", proyectos: "Projects", about: "Experience", contact: "Contact" },
